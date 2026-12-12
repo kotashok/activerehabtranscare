@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. Buttery Smooth 3D Card Flip Handler
+    const cardHint = document.querySelector(".card-hint");
     if (card) {
         card.addEventListener("click", (e) => {
             // Prevent flipping if user clicks on actionable links (phone, email, etc.)
@@ -32,6 +33,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             card.classList.toggle("flipped");
         });
+        if (cardHint) {
+            cardHint.addEventListener("click", () => {
+                card.classList.toggle("flipped");
+            });
+        }
     }
 
     // 3. Dynamic vCard (.vcf) Compiler & Downloader
@@ -48,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "TEL;TYPE=CELL,VOICE;VALUE=uri:tel:+918106822020",
                 "EMAIL;TYPE=PREF,INTERNET:activerehab.tc@gmail.com",
                 "URL:https://activerehabtranscare.in",
-                "ADR;TYPE=WORK,POSTAL,PARCEL:;;Plot No. 4-1-1\\, 41/A & 48\\, Laxmi Nagar Colony;Kompally\\, Hyderabad;Telangana;500100;IN",
+                "ADR;TYPE=WORK,POSTAL,PARCEL:;;H. No. 3-66/1\\, Plot No. 4\\, Behind Smart Bazar;Kompally\\, Hyderabad;Telangana;500014;IN",
                 "REV:" + new Date().toISOString(),
                 "END:VCARD"
             ].join("\n");
