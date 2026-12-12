@@ -1,12 +1,14 @@
 const puppeteer = require('puppeteer');
 const path = require('path');
+const fs = require('fs');
 
 async function generateBrochurePdf() {
   try {
-    console.log('Launching browser to generate brochure PDF...');
+    console.log('Launching browser to generate compact bilingual brochure PDF...');
     const browser = await puppeteer.launch({
       headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
+      pipe: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-gpu']
     });
     const page = await browser.newPage();
 
@@ -21,12 +23,30 @@ async function generateBrochurePdf() {
     // Load local brochure HTML
     const filePath = path.join(__dirname, 'index.html');
     console.log(`Loading index.html from path: ${filePath}`);
-    await page.goto(`file://${filePath}`, { waitUntil: 'networkidle0' });
+    await page.goto(`file://${filePath}`, { waitUntil: 'networkidle0', timeout: 60000 });
     
-    console.log('Generating A5 print PDF...');
+    // Wait for all dynamic images (logo, illustrations, QRs) to fully load
+    await page.evaluate(async () => {
+      const imgs = Array.from(document.querySelectorAll('img'));
+      await Promise.all(imgs.map(img => {
+        if (img.complete) return;
+        return new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = resolve; // Don't block if remote icon has issue
+        });
+      }));
+    });
+
+    // Settle layout
+    await new Promise(r => setTimeout(r, 1500));
+
+    console.log('Generating A5 borderless print PDF...');
+    const pdfPath = path.join(__dirname, 'brochure.pdf');
+    const bilingualPdfPath = path.join(__dirname, 'brochure_bilingual.pdf');
+
     // Generate A5 portrait borderless PDF with backgrounds enabled
-    await page.pdf({
-      path: path.join(__dirname, 'brochure.pdf'),
+    const pdfBuffer = await page.pdf({
+      path: pdfPath,
       format: 'A5',
       landscape: false,
       printBackground: true,
@@ -39,8 +59,28 @@ async function generateBrochurePdf() {
       preferCSSPageSize: true
     });
 
+    // Also write brochure_bilingual.pdf
+    fs.writeFileSync(bilingualPdfPath, pdfBuffer);
+
     await browser.close();
-    console.log('Successfully generated brochure.pdf!');
+    console.log('Successfully generated brochure.pdf and brochure_bilingual.pdf!');
+
+    // Sync to Branding Posters / PDF_format in workspace
+    const workspaceFormatDir = path.resolve(__dirname, '..', '..', 'Branding Posters', 'PDF_format');
+    if (fs.existsSync(workspaceFormatDir)) {
+      fs.copyFileSync(pdfPath, path.join(workspaceFormatDir, 'brochure.pdf'));
+      fs.copyFileSync(bilingualPdfPath, path.join(workspaceFormatDir, 'brochure_bilingual.pdf'));
+      console.log('Synced to workspace Branding Posters/PDF_format');
+    }
+
+    // Sync to external Claude folder if present
+    const extDir = 'C:\\Users\\conta\\Documents\\Claude\\Projects\\transcare_rehab\\Branding Posters\\PDF_format';
+    if (fs.existsSync(extDir)) {
+      fs.copyFileSync(pdfPath, path.join(extDir, 'brochure.pdf'));
+      fs.copyFileSync(bilingualPdfPath, path.join(extDir, 'brochure_bilingual.pdf'));
+      console.log('Synced to external project Branding Posters/PDF_format');
+    }
+
   } catch (error) {
     console.error('Error generating brochure PDF:', error);
   }

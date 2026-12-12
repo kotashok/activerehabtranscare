@@ -14,7 +14,7 @@ let htmlContent = fs.readFileSync(htmlPath, 'utf8');
 const newFooterPage1 = `        <!-- Footer -->
         <div class="page-footer">
             <span class="address">
-                <i class="fa-solid fa-location-dot"></i> Laxmi Nagar Colony, Kompally, Hyderabad | 
+                <i class="fa-solid fa-location-dot"></i> Behind Smart Bazar, Kompally, Hyderabad | 
                 <i class="fa-solid fa-phone" style="color: var(--saffron); margin-left: 5px; margin-right: 2px;"></i> +91 81068 22020 | 
                 <i class="fa-solid fa-envelope" style="color: var(--saffron); margin-left: 5px; margin-right: 2px;"></i> activerehab.tc@gmail.com | 
                 <i class="fa-solid fa-globe" style="color: var(--saffron); margin-left: 5px; margin-right: 2px;"></i> activerehabtranscare.in
@@ -25,7 +25,7 @@ const newFooterPage1 = `        <!-- Footer -->
 const newFooterPage2 = `        <!-- Footer -->
         <div class="page-footer">
             <span class="address">
-                <i class="fa-solid fa-location-dot"></i> Laxmi Nagar Colony, Kompally, Hyderabad | 
+                <i class="fa-solid fa-location-dot"></i> Behind Smart Bazar, Kompally, Hyderabad | 
                 <i class="fa-solid fa-phone" style="color: var(--saffron); margin-left: 5px; margin-right: 2px;"></i> +91 81068 22020 | 
                 <i class="fa-solid fa-envelope" style="color: var(--saffron); margin-left: 5px; margin-right: 2px;"></i> activerehab.tc@gmail.com | 
                 <i class="fa-solid fa-globe" style="color: var(--saffron); margin-left: 5px; margin-right: 2px;"></i> activerehabtranscare.in
@@ -55,7 +55,7 @@ if (fs.existsSync(mdPath)) {
   let mdContent = fs.readFileSync(mdPath, 'utf8');
   
   if (!mdContent.includes('activerehab.tc@gmail.com')) {
-    mdContent += `\n\n---\n**Contact & Center Details:**\n*   **Address:** Laxmi Nagar Colony, Kompally, Hyderabad\n*   **Mobile:** +91 81068 22020\n*   **Email:** activerehab.tc@gmail.com\n*   **Website:** activerehabtranscare.in\n`;
+    mdContent += `\n\n---\n**Contact & Center Details:**\n*   **Address:** Behind Smart Bazar, Kompally, Hyderabad\n*   **Mobile:** +91 81068 22020\n*   **Email:** activerehab.tc@gmail.com\n*   **Website:** activerehabtranscare.in\n`;
     fs.writeFileSync(mdPath, mdContent, 'utf8');
     console.log(`Successfully updated contact info in: ${mdPath}`);
   } else {

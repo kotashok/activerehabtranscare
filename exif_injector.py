@@ -42,7 +42,7 @@ def inject_metadata(image_path, output_path=None):
     # 2. Add Title, Subject (Description)
     # 0th tags: Title (ImageDescription: 270), XPTitle (0x9c9b), XPSubject (0x9c9f), XPKeywords (0x9c9e)
     title = "ActiveRehab TransCare & Rehabilitation"
-    subject = "Plot no 4-1-1, 41/A & 48, Laxmi Nagar Colony, Kompally, Hyderabad, Telangana 500100"
+    subject = "H. No. 3-66/1, Plot No. 4, Behind Smart Bazar, Kompally, Hyderabad, Telangana 500014"
     tags_list = [
         "Transcare", "TransitionalCare", "StepDownCare", "RehabilitationCentre", "PostOperativeCare",
         "PostOpOrthoRecovery", "OrthoRehab", "StrokeRehab", "NeuroRehabilitation", "CardiorespiratoryRehab",
@@ -64,9 +64,9 @@ def inject_metadata(image_path, output_path=None):
     # XPPercentRated is 0x9c9d (100% for 5 Stars)
     exif_dict["0th"][0x9c9d] = b"100\x00"
 
-    # 4. Add GPS Coordinates (17.570323550461595 N, 78.49346350312031 E)
-    lat = 17.570323550461595
-    lon = 78.49346350312031
+    # 4. Add GPS Coordinates (17.5362871 N, 78.4885886 E)
+    lat = 17.5362871
+    lon = 78.4885886
     
     exif_dict["GPS"][piexif.GPSIFD.GPSLatitudeRef] = b"N"
     exif_dict["GPS"][piexif.GPSIFD.GPSLatitude] = degToDmsRational(lat)
